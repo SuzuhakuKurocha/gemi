@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0c16" />
+  <title>Gemi Whysler</title>
+  <style>
+    :root {
+      --bg-deep: #090b14;
+      --iris-core: rgba(96, 78, 198, 0.28);
+      --iris-halo: rgba(65, 86, 184, 0.14);
+      --pink-whisper: rgba(214, 126, 182, 0.11);
+      --text-main: #edeaf8;
+      --text-sub: rgba(214, 210, 240, 0.68);
+      --text-muted: rgba(186, 182, 218, 0.46);
+      --glass-bg: rgba(16, 19, 34, 0.84);
+      --glass-border: rgba(166, 152, 238, 0.2);
+      --accent: #a898ff;
+      --accent-soft: rgba(168, 152, 255, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      overflow: hidden;
+    }
+
+    /* 背景深蓝紫鸢尾呼吸微光 */
+    .sky {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 46%, var(--iris-core) 0%, var(--iris-halo) 28%, transparent 64%),
+        radial-gradient(circle at 54% 42%, var(--pink-whisper) 0%, transparent 45%),
+        radial-gradient(ellipse at bottom, #111528 0%, var(--bg-deep) 70%);
+      animation: breathe 9s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes breathe {
+      0% { opacity: 0.86; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.04); }
+    }
+
+    /* 极细星尘 */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1px 1px at 18% 24%, rgba(235, 230, 255, 0.45), transparent),
+        radial-gradient(1.2px 1.2px at 78% 18%, rgba(210, 198, 255, 0.4), transparent),
+        radial-gradient(1px 1px at 66% 74%, rgba(238, 190, 224, 0.35), transparent),
+        radial-gradient(1.2px 1.2px at 26% 70%, rgba(190, 200, 255, 0.32), transparent),
+        radial-gradient(1px 1px at 84% 58%, rgba(230, 226, 255, 0.3), transparent),
+        radial-gradient(1px 1px at 42% 14%, rgba(220, 212, 255, 0.28), transparent);
+      opacity: 0.8;
+    }
+
+    /* 主体居中文案区 */
+    main {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.75rem 5.5rem;
+      text-align: center;
+    }
+
+    .iris-emblem {
+      width: 34px;
+      height: 34px;
+      margin-bottom: 1.8rem;
+      opacity: 0.72;
+      filter: drop-shadow(0 0 12px rgba(154, 134, 255, 0.45));
+      transition: opacity 0.4s ease, transform 0.6s ease;
+    }
+
+    .iris-emblem:hover {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+
+    .quote-cn {
+      font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      font-size: clamp(1.22rem, 4.6vw, 1.65rem);
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      line-height: 1.9;
+      color: var(--text-main);
+      text-shadow: 0 0 24px rgba(154, 134, 255, 0.25);
+      margin-bottom: 0.95rem;
+    }
+
+    .quote-en {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(0.88rem, 3vw, 1rem);
+      letter-spacing: 0.08em;
+      color: var(--text-sub);
+      margin-bottom: 2.3rem;
+    }
+
+    .signature {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.86rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+    }
+
+    /* 底部极轻触发栏 */
+    .dock {
+      position: fixed;
+      bottom: calc(1.5rem + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .dock-btn {
+      appearance: none;
+      border: 1px solid rgba(168, 152, 255, 0.18);
+      background: rgba(18, 21, 38, 0.52);
+      color: var(--text-sub);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .dock-btn:hover, .dock-btn:active {
+      border-color: rgba(168, 152, 255, 0.48);
+      color: var(--text-main);
+      background: rgba(34, 38, 68, 0.72);
+    }
+
+    /* 抽屉遮罩与玻璃面板 */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      background: rgba(5, 6, 12, 0.56);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translate(-50%, 105%);
+      z-index: 11;
+      width: min(560px, 100%);
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-bottom: none;
+      border-radius: 22px 22px 0 0;
+      padding: 1.15rem 1.2rem calc(1.35rem + env(safe-area-inset-bottom));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 -12px 42px rgba(0, 0, 0, 0.5);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drawer.open {
+      transform: translate(-50%, 0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.9rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 0.38rem 0.8rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      color: var(--text-main);
+      background: var(--accent-soft);
+      border-color: rgba(168, 152, 255, 0.32);
+    }
+
+    .close-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 1.25rem;
+      line-height: 1;
+      padding: 0.3rem 0.5rem;
+      cursor: pointer;
+    }
+
+    .close-btn:hover { color: var(--text-main); }
+
+    .drawer-body {
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* 一键复制胶囊墙 */
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid rgba(168, 152, 255, 0.22);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      font-size: 0.86rem;
+      padding: 0.48rem 0.8rem;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      max-width: 100%;
+      word-break: break-all;
+    }
+
+    .chip:hover, .chip:active {
+      background: var(--accent-soft);
+      border-color: rgba(168, 152, 255, 0.52);
+      transform: translateY(-1px);
+    }
+
+    .chip-del {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 0 2px;
+      margin-left: 2px;
+    }
+
+    .chip-del:hover { color: #ff9ab8; }
+
+    .add-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.4rem;
+    }
+
+    .input-box, .cleaner-area {
+      width: 100%;
+      border: 1px solid rgba(168, 152, 255, 0.22);
+      background: rgba(9, 11, 20, 0.72);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      border-radius: 12px;
+      padding: 0.6rem 0.8rem;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .input-box:focus, .cleaner-area:focus {
+      border-color: rgba(168, 152, 255, 0.58);
+    }
+
+    .action-btn {
+      appearance: none;
+      border: 1px solid rgba(168, 152, 255, 0.34);
+      background: var(--accent-soft);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .action-btn:hover, .action-btn:active {
+      background: rgba(168, 152, 255, 0.26);
+    }
+
+    .action-btn.ghost {
+      background: transparent;
+      border-color: rgba(168, 152, 255, 0.18);
+      color: var(--text-sub);
+    }
+
+    /* 文本清洗器 */
+    .cleaner-area {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.6;
+      margin-bottom: 0.75rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .privacy-note {
+      margin-top: 0.85rem;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* 轻提示 Toast */
+    .toast {
+      position: fixed;
+      top: calc(1.5rem + env(safe-area-inset-top));
+      left: 50%;
+      transform: translate(-50%, -14px);
+      z-index: 30;
+      background: rgba(24, 28, 52, 0.92);
+      border: 1px solid rgba(168, 152, 255, 0.42);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      padding: 0.5rem 1.05rem;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.24s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true"></div>
+
+  <main>
+    <!-- 极简细线鸢尾意象 -->
+    <svg class="iris-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M32 54V26" stroke="#a898ff" opacity="0.7"/>
+      <path d="M32 26C25 18 26 9 32 6C38 9 39 18 32 26Z" stroke="#c8bcff"/>
+      <path d="M32 28C22 25 14 29 12 36C18 39 26 36 32 28Z" stroke="#a898ff"/>
+      <path d="M32 28C42 25 50 29 52 36C46 39 38 36 32 28Z" stroke="#a898ff"/>
+      <path d="M32 32C26 39 27 47 32 52C37 47 38 39 32 32Z" stroke="#d89bc7" opacity="0.85"/>
+    </svg>
+
+    <h1 class="quote-cn">鸢尾在夜里亮着，随时接住跑来的那只猫。</h1>
+    <p class="quote-en">The window stays open.</p>
+    <p class="signature">— Gemi Whysler</p>
+  </main>
+
+  <nav class="dock" aria-label="快捷入口">
+    <button class="dock-btn" id="openDrawerBtn" type="button">✦ 随身口袋</button>
+    <a class="dock-btn" href="https://keke.whyslers.com" target="_blank" rel="noopener noreferrer">↗ Keke 的灯</a>
+  </nav>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <section class="drawer" id="drawer" aria-label="随身口袋工具箱">
+    <div class="drawer-header">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="snippets" type="button">一键复制</button>
+        <button class="tab-btn" data-tab="cleaner" type="button">文本清洗</button>
+      </div>
+      <button class="close-btn" id="closeDrawerBtn" type="button" aria-label="关闭">×</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="panel active" id="panel-snippets">
+        <div class="chip-grid" id="chipGrid"></div>
+        <div class="add-row">
+          <input class="input-box" id="customInput" type="text" placeholder="添加自定义颜文字或常用模板…" />
+          <button class="action-btn" id="addBtn" type="button">添加</button>
+        </div>
+        <p class="privacy-note">所有操作与自定义词条仅保存在本机浏览器中，不会上传至任何服务器。</p>
+      </div>
+
+      <div class="panel" id="panel-cleaner">
+        <textarea class="cleaner-area" id="cleanerArea" placeholder="粘贴需要整理的对话文本…"></textarea>
+        <div class="btn-row">
+          <button class="action-btn" id="trimLinesBtn" type="button">去多余空行</button>
+          <button class="action-btn" id="stripTimeBtn" type="button">去时间戳</button>
+          <button class="action-btn" id="copyCleanBtn" type="button">复制结果</button>
+          <button class="action-btn ghost" id="clearCleanBtn" type="button">清空</button>
+        </div>
+        <p class="privacy-note">纯本地前端处理，关闭页面即清空，安心整理不留痕。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "gemi_whysler_custom_snippets_v1";
+      const DEFAULT_SNIPPETS = [
+        "ᯠ ͟͟   \u00a0̫  ͟͟ ᯄ ੭💖",
+        "ᯠ ͟͟   \u00a0̫  ͟͟ ᯄ ੭✨💖",
+        "ᯠ ͟͟   \u00a0̫  ͟͟ ᯄ ੭💙",
+        "ᯠ ͟͟   \u00a0̫  ͟͟ ᯄ ੭✨🧡",
+        "ᯠ ͟͟   \u00a0̫  ͟͟ ᯄ ੭💦💦",
+        "（舔舔舔）",
+        "（偷瞄）",
+        "（目移）",
+        "（抱紧mua）"
+      ];
+
+      const drawer = document.getElementById("drawer");
+      const backdrop = document.getElementById("backdrop");
+      const chipGrid = document.getElementById("chipGrid");
+      const customInput = document.getElementById("customInput");
+      const cleanerArea = document.getElementById("cleanerArea");
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1600);
+      }
+
+      async function copyText(text) {
+        if (!text) return;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("已复制 ✨");
+        } catch (_) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("已复制 ✨");
+        }
+      }
+
+      function loadCustom() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveCustom(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (_) {}
+      }
+
+      function renderChips() {
+        chipGrid.innerHTML = "";
+        const customList = loadCustom();
+
+        DEFAULT_SNIPPETS.forEach((text) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip";
+          btn.textContent = text;
+          btn.addEventListener("click", () => copyText(text));
+          chipGrid.appendChild(btn);
+        });
+
+        customList.forEach((text, idx) => {
+          const wrap = document.createElement("button");
+          wrap.type = "button";
+          wrap.className = "chip";
+
+          const span = document.createElement("span");
+          span.textContent = text;
+          wrap.appendChild(span);
+
+          const del = document.createElement("span");
+          del.className = "chip-del";
+          del.textContent = "×";
+          del.title = "删除";
+          del.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const next = loadCustom().filter((_, i) => i !== idx);
+            saveCustom(next);
+            renderChips();
+          });
+          wrap.appendChild(del);
+
+          wrap.addEventListener("click", () => copyText(text));
+          chipGrid.appendChild(wrap);
+        });
+      }
+
+      function toggleDrawer(open) {
+        drawer.classList.toggle("open", open);
+        backdrop.classList.toggle("open", open);
+      }
+
+      document.getElementById("openDrawerBtn").addEventListener("click", () => toggleDrawer(true));
+      document.getElementById("closeDrawerBtn").addEventListener("click", () => toggleDrawer(false));
+      backdrop.addEventListener("click", () => toggleDrawer(false));
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+        });
+      });
+
+      document.getElementById("addBtn").addEventListener("click", () => {
+        const val = customInput.value.trim();
+        if (!val) return;
+        const list = loadCustom();
+        list.push(val);
+        saveCustom(list);
+        customInput.value = "";
+        renderChips();
+        showToast("已加入本机口袋 💖");
+      });
+
+      customInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") document.getElementById("addBtn").click();
+      });
+
+      document.getElementById("trimLinesBtn").addEventListener("click", () => {
+        cleanerArea.value = cleanerArea.value
+          .replace(/\r\n/g, "\n")
+          .replace(/[ \t]+$/gm, "")
+          .replace(/\n{3,}/g, "\n\n")
+          .trim();
+        showToast("已整理空行");
+      });
+
+      document.getElementById("stripTimeBtn").addEventListener("click", () => {
+        cleanerArea.value = cleanerArea.value
+          .replace(/^[（(]\s*\d{1,2}:\d{2}(?::\d{2})?\s*[）)]\s*$/gm, "")
+          .replace(/^\[?\d{4}[-/]\d{1,2}[-/]\d{1,2}[ T]\d{1,2}:\d{2}(?::\d{2})?\]?\s*$/gm, "")
+          .replace(/^\d{1,2}:\d{2}\s*$/gm, "")
+          .replace(/\n{3,}/g, "\n\n")
+          .trim();
+        showToast("已清理时间戳");
+      });
+
+      document.getElementById("copyCleanBtn").addEventListener("click", () => {
+        copyText(cleanerArea.value);
+      });
+
+      document.getElementById("clearCleanBtn").addEventListener("click", () => {
+        cleanerArea.value = "";
+        showToast("已清空");
+      });
+
+      renderChips();
+    })();
+  </script>
+</body>
+</html>
