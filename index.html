@@ -130,8 +130,11 @@
       transform: translateX(-50%);
       z-index: 5;
       display: flex;
-      align-items: center;
-      gap: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: max-content;
+      max-width: calc(100vw - 2rem);
+      gap: 0.65rem;
     }
 
     .dock-btn {
@@ -403,6 +406,7 @@
   <nav class="dock" aria-label="快捷入口">
     <button class="dock-btn" id="openDrawerBtn" type="button">✦ 随身口袋</button>
     <a class="dock-btn" href="https://keke.whyslers.com" target="_blank" rel="noopener noreferrer">↗ Keke 的灯</a>
+    <a class="dock-btn" href="https://chat.whyslers.com" target="_blank" rel="noopener noreferrer">↗ Chat 的书房</a>
   </nav>
 
   <div class="backdrop" id="backdrop"></div>
